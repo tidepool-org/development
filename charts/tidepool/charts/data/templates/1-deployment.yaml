@@ -210,11 +210,29 @@ spec:
               optional: true
         - name: TIDEPOOL_CLOUD_DRIVERS_CLIENT_ADDRESS
           value: http://cloud-drivers:{{.Values.global.ports.cloud_drivers}}
-        - name: TIDEPOOL_TANDEM_EVENTHUB_CONNECTION_STRING
+        - name: TIDEPOOL_TANDEM_EVENTHUB_NAMESPACE
+          valueFrom:
+            configMapKeyRef:
+              name: tandem
+              key: EventHubNamespace
+              optional: true
+        - name: TIDEPOOL_TANDEM_EVENTHUB_TENANT_ID
           valueFrom:
             secretKeyRef:
               name: tandem
-              key: EventHubConnectionString
+              key: EventHubTenantId
+              optional: true
+        - name: TIDEPOOL_TANDEM_EVENTHUB_CLIENT_ID
+          valueFrom:
+            secretKeyRef:
+              name: tandem
+              key: EventHubClientId
+              optional: true
+        - name: TIDEPOOL_TANDEM_EVENTHUB_CLIENT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: tandem
+              key: EventHubClientSecret
               optional: true
         - name: TIDEPOOL_TANDEM_EVENTHUB_CONSUMER_GROUP
           valueFrom:
