@@ -13,6 +13,15 @@ configmap:
   eventHubTopics: "tidepool-settings.hub,tidepool-pumplogs.hub"
   eventHubConsumerCount: ""
   eventHubInitialOffset: "oldest"
+  # -- Brokers other than Event Hubs, such as Amazon MSK carrying a test harness's feed: the token endpoint and
+  # Schema Registry that stand in for Azure, the brokers, SASL_SSL, SASL_PLAINTEXT or PLAINTEXT, and OAUTHBEARER,
+  # SCRAM-SHA-512 or SCRAM-SHA-256 with the user name (the password is the secret's EventHubSASLPassword)
+  eventHubTokenURL: ""
+  eventHubSchemaRegistryAddress: ""
+  eventHubBrokers: ""
+  eventHubSecurityProtocol: ""
+  eventHubSASLMechanism: ""
+  eventHubSASLUsername: ""
 secret:
   enabled: false
   data_:
@@ -24,3 +33,4 @@ secret:
     EventHubTenantId: ""
     EventHubClientId: ""
     EventHubClientSecret: ""
+    EventHubSASLPassword: ""
