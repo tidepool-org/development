@@ -258,6 +258,48 @@ spec:
               name: tandem
               key: EventHubInitialOffset
               optional: true
+        - name: TIDEPOOL_TANDEM_EVENTHUB_TOKEN_URL
+          valueFrom:
+            configMapKeyRef:
+              name: tandem
+              key: EventHubTokenURL
+              optional: true
+        - name: TIDEPOOL_TANDEM_EVENTHUB_SCHEMA_REGISTRY_ADDRESS
+          valueFrom:
+            configMapKeyRef:
+              name: tandem
+              key: EventHubSchemaRegistryAddress
+              optional: true
+        - name: TIDEPOOL_TANDEM_EVENTHUB_BROKERS
+          valueFrom:
+            configMapKeyRef:
+              name: tandem
+              key: EventHubBrokers
+              optional: true
+        - name: TIDEPOOL_TANDEM_EVENTHUB_SECURITY_PROTOCOL
+          valueFrom:
+            configMapKeyRef:
+              name: tandem
+              key: EventHubSecurityProtocol
+              optional: true
+        - name: TIDEPOOL_TANDEM_EVENTHUB_SASL_MECHANISM
+          valueFrom:
+            configMapKeyRef:
+              name: tandem
+              key: EventHubSASLMechanism
+              optional: true
+        - name: TIDEPOOL_TANDEM_EVENTHUB_SASL_USERNAME
+          valueFrom:
+            configMapKeyRef:
+              name: tandem
+              key: EventHubSASLUsername
+              optional: true
+        - name: TIDEPOOL_TANDEM_EVENTHUB_SASL_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: tandem
+              key: EventHubSASLPassword
+              optional: true
         - name: TIDEPOOL_SERVICE_PROVIDER_OURA_CLIENT_ID
           valueFrom:
             secretKeyRef:

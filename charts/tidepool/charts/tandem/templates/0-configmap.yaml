@@ -27,4 +27,11 @@ data:
 {{ if .Values.configmap.eventHubConsumerCount }}
   EventHubConsumerCount: {{ .Values.configmap.eventHubConsumerCount | toString | quote }}
 {{ end }}
+{{- /* Brokers other than Event Hubs, such as Amazon MSK carrying a test harness's feed (diadataserver). Only emitted
+when set, like EventHubConsumerCount. */}}
+{{- range $key, $value := dict "EventHubTokenURL" .Values.configmap.eventHubTokenURL "EventHubSchemaRegistryAddress" .Values.configmap.eventHubSchemaRegistryAddress "EventHubBrokers" .Values.configmap.eventHubBrokers "EventHubSecurityProtocol" .Values.configmap.eventHubSecurityProtocol "EventHubSASLMechanism" .Values.configmap.eventHubSASLMechanism "EventHubSASLUsername" .Values.configmap.eventHubSASLUsername }}
+{{- if $value }}
+  {{ $key }}: {{ $value | quote }}
+{{- end }}
+{{- end }}
 {{ end }}
