@@ -211,6 +211,10 @@ spec:
       - PUT
       - DELETE
       regex: /v1/users/(legacy/)?[^/]+/profile
+    routeAction:
+      single:
+        upstream:
+          name: auth
   # /v1/users/:userId/relaxedprofile is a temporary internal route only to be used during the one time migration of profiles. It should be deleted afterwards.
   - matchers:
     - methods:
