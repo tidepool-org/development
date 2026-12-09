@@ -27,25 +27,22 @@ spec:
         upstream:
           name: auth
     options:
-      regexRewrite:
-        pattern:
-          regex: '/metadata/'
-        substitution: '/v1/users/legacy/'
       retries:
         retryOn: '5xx'
         numRetries: 3
         perTryTimeout: '15s'
   - matchers:
-    - regex: '/metadata/users/[^/]+/users'
+    - methods:
+      - GET
+      regex: '/metadata/users/[^/]+/users'
+    - methods:
+      - GET
+      regex: /users/[^/]+/users
     routeAction:
       single:
         upstream:
           name: auth
     options:
-      regexRewrite:
-        pattern:
-          regex: '/metadata/users/'
-        substitution: '/v1/users/'
       retries:
         retryOn: '5xx'
         numRetries: 3
