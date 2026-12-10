@@ -58,4 +58,17 @@ spec:
         retryOn: '5xx'
         numRetries: 3
         perTryTimeout: '15s'
+  # TODO: Delete this temporary route that is used for testing to see seagull's response - delete when testing done.
+  - matchers:
+    - prefix: /seagull/
+    routeAction:
+      single:
+        upstream:
+          name: seagull
+    options:
+      prefixRewrite: /
+      retries:
+        retryOn: '5xx'
+        numRetries: 3
+        perTryTimeout: '15s'
 {{- end }}
