@@ -482,6 +482,7 @@ spec:
             secretKeyRef:
               name: oura
               key: ShopifyClientSecret
+              optional: true
         - name: TIDEPOOL_KEYCLOAK_CLIENT_ID
           valueFrom:
             configMapKeyRef:
